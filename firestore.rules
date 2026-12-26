@@ -1,0 +1,45 @@
+rules_version = '2';
+// Player data model: one private document per Firebase Authentication UID.
+// Five non-negative integer aggregates, two enum selections, two bounded
+// enum unlock lists, and a server-assigned updatedAt timestamp. No PII,
+// task text, roles, shared state, or client-provided ownership fields.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() { return request.auth != null; }
+    function isOwner(uid) { return isAuthenticated() && request.auth.uid == uid; }
+    function boundedInt(value, limit) {
+      return value is int && value >= 0 && value <= limit;
+    }
+    function isValidPlayer(d) {
+      let fields = ['leeks','focusMinutes','sessions','quizCorrect','rhythmBest',
+                    'outfit','stage','unlockedOutfits','unlockedStages','updatedAt'];
+      let outfits = ['classic','starlight','sakura','neon'];
+      let stages = ['studio','aurora','cherry','concert'];
+      return d.keys().hasAll(fields) && d.keys().hasOnly(fields)
+        && boundedInt(d.leeks, 1000000)
+        && boundedInt(d.focusMinutes, 1000000)
+        && boundedInt(d.sessions, 1000000)
+        && boundedInt(d.quizCorrect, 1000000)
+        && boundedInt(d.rhythmBest, 4000)
+        && d.outfit is string && d.outfit in outfits
+        && d.stage is string && d.stage in stages
+        && d.unlockedOutfits is list && d.unlockedOutfits.size() <= 4
+        && d.unlockedOutfits.hasOnly(outfits)
+        && d.unlockedOutfits.hasAll(['classic', d.outfit])
+        && d.unlockedOutfits.toSet().size() == d.unlockedOutfits.size()
+        && d.unlockedStages is list && d.unlockedStages.size() <= 4
+        && d.unlockedStages.hasOnly(stages)
+        && d.unlockedStages.hasAll(['studio', d.stage])
+        && d.unlockedStages.toSet().size() == d.unlockedStages.size()
+        && d.updatedAt is timestamp && d.updatedAt == request.time;
+    }
+    match /players/{uid} {
+      allow get, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && isValidPlayer(request.resource.data);
+      allow list: if false;
+    }
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}
