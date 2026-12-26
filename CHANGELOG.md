@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0-alpha — 2026-12-27
+
+- Reimagined Focus as a single editorial stage, with refined teal/blue/warm color accents, integrated timer, and the official KEI illustration shown in a simply masked cutout.
+- Added purposeful, interruptible transitions, gentle character motion and distinct cheer reactions, timer feedback, successful reward celebrations and stage transitions. Motion is suppressed with the reduced-motion preference.
+- Updated practice, rhythm and collection presentations while retaining all original study functionality, data isolation, Japanese/English content and free hosting.
+- No generative artwork or protected music added.
+
 ## 0.2.0-alpha — 2026-12-27
 
 - Redesigned the interface with Apple Human Interface Guidelines as a reference: system typography, clearer grouping, compact sidebar, compact-screen tab bar, neutral surfaces, consistent control spacing, and reduced motion.

@@ -9,6 +9,6 @@ Based on a work at [Piapro's official licensing site](https://piapro.net/license
 - [Exact source JPG](https://piapro.net/intl/images/popup_miku.jpg)
 - [Character information and artist credit](https://piapro.net/intl/en_character.html)
 
-The original JPG is reproduced with resizing/recompression only. Its presentation alongside independently composed typography, plus the looping banner, is an adaptation covered by CC BY-NC 3.0. This is an unofficial, noncommercial fan project, not sponsored or endorsed by Crypton Future Media, Inc.
+The original JPG is reproduced with resizing/recompression; the stage cutout uses conventional background masking and edge cleanup only. The character illustration itself is preserved and moved as a whole with CSS. Its presentation alongside independently composed typography, plus the looping banner, is an adaptation covered by CC BY-NC 3.0. This is an unofficial, noncommercial fan project, not sponsored or endorsed by Crypton Future Media, Inc.
 
 The artwork and derivative artwork-bearing banners are **not** covered by the software/code license. They remain under CC BY-NC 3.0 and must not be used commercially.
