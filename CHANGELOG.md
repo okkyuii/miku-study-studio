@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1-alpha — 2026-12-28
+
+- Added bilingual save-pending and retry states for completed focus sessions. A lost response cannot award the same session twice within the seven-day retry window.
+- Same-tab reload recovery is scoped to the signed-in account. Guest progress, design and hosting are unchanged.
+- Kept playback feedback localized and retained all prior features.
+
 ## 0.3.0-alpha — 2026-12-27
 
 - Reimagined Focus as a single editorial stage, with refined teal/blue/warm color accents, integrated timer, and the official KEI illustration shown in a simply masked cutout.

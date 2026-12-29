@@ -3,7 +3,7 @@
   <h1>Miku Study Studio</h1>
   <p><strong>初音ミクと、ひとつずつ。</strong><br>Study in sync. Play between sessions. A little better every beat.</p>
   <p><a href="https://miku-study-studio.pages.dev/"><strong>Play the studio</strong></a> · <a href="#english">English</a> · <a href="CHANGELOG.md">Release notes</a> · <a href="SECURITY.md">Security</a></p>
-  <img src="https://img.shields.io/badge/version-0.3.0--alpha-1eb6a8?style=flat" alt="Version 0.3.0 alpha">
+  <img src="https://img.shields.io/badge/version-0.3.1--alpha-1eb6a8?style=flat" alt="Version 0.3.1 alpha">
   <img src="https://img.shields.io/badge/hosting-Cloudflare%20Pages-1b9a91?style=flat" alt="Cloudflare Pages">
   <img src="https://img.shields.io/badge/auth-Firebase-2b7f83?style=flat" alt="Firebase Auth">
 </div>
@@ -45,7 +45,7 @@ Open http://localhost:8000. Guest mode works locally, Google login requires a se
 
 ## Privacy and security
 
-Game aggregates and cosmetic unlocks are saved to a private record scoped to the authenticated UID. No public leaderboard; no personal study checklist in the database. Guest progress and local task data stay separate from signed-in progress. Visitors can delete their synced game state through the account panel.
+Game aggregates and cosmetic unlocks are saved to a private record scoped to the authenticated UID. No public leaderboard; no personal study checklist in the database. Completed focus sessions can be retried for up to seven days after a connection failure, including after reloading the same tab. An opaque receipt prevents duplicate rewards; it is stored with the private game totals and pruned as new sessions save. Guest progress and local task data stay separate from signed-in progress. Visitors can delete their synced game state through the account panel.
 
 The project has no payment or advertising integration. Free-tier quotas still apply; service usage may be throttled or unavailable when limits are reached. See [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/) and [Firebase pricing](https://firebase.google.com/pricing).
 
